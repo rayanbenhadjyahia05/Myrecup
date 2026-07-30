@@ -1,92 +1,65 @@
-@import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
+/* Tokens sémantiques — mode clair par défaut */
 :root {
-  --blue: #5BC8F5;
-  --blue-dark: #1A9ED4;
-  --orange: #E84525;
-  --black: #0D0D0D;
-  --cream: #F2EDE4;
+  --bg: 246 248 251; /* #F6F8FB blanc cassé */
+  --surface: 255 255 255;
+  --ink: 12 47 64; /* primary-800 */
+  --ink-muted: 18 69 96; /* primary-700 */
+  --ink-faint: 79 155 199; /* primary-400 */
+
+  --glass: 255 255 255;
+  --glass-alpha: 0.62;
+  --line: 255 255 255;
+  --line-alpha: 0.5;
+  --panel: 255 255 255;
+  --panel-alpha: 0.7;
+  --glass-shadow: 30 111 159;
+  --glass-shadow-alpha: 0.1;
 }
 
-@theme inline {
-  --color-blue: var(--blue);
-  --color-blue-dark: var(--blue-dark);
-  --color-orange: var(--orange);
-  --color-brand-black: var(--black);
-  --color-cream: var(--cream);
-  --font-condensed: 'Barlow Condensed', sans-serif;
+/* Mode sombre — bleu nuit + verre teinté */
+.dark {
+  --bg: 8 20 28; /* bleu-noir profond */
+  --surface: 15 33 46;
+  --ink: 226 238 246;
+  --ink-muted: 158 190 209;
+  --ink-faint: 111 160 190;
+
+  --glass: 22 42 57;
+  --glass-alpha: 0.55;
+  --line: 255 255 255;
+  --line-alpha: 0.08;
+  --panel: 255 255 255;
+  --panel-alpha: 0.05;
+  --glass-shadow: 0 0 0;
+  --glass-shadow-alpha: 0.35;
 }
 
-html { scroll-behavior: smooth; }
+html {
+  scroll-behavior: smooth;
+}
 
 body {
-  font-family: 'Barlow', sans-serif;
-  color: var(--black);
-  overflow-x: hidden;
+  background-color: rgb(var(--bg));
+  color: rgb(var(--ink));
 }
 
-/* ── RESPONSIVE MOBILE ── */
-@media (max-width: 768px) {
-
-  /* Nav */
-  nav {
-    padding: 0.9rem 1.25rem !important;
+@layer components {
+  /* Carte "verre" réutilisable, inspirée du design de référence */
+  .glass {
+    background-color: rgb(var(--glass) / var(--glass-alpha));
+    border: 1px solid rgb(var(--line) / var(--line-alpha));
+    box-shadow: 0 8px 32px
+      rgb(var(--glass-shadow) / var(--glass-shadow-alpha));
+    -webkit-backdrop-filter: blur(20px);
+    backdrop-filter: blur(20px);
   }
 
-  /* Fiche produit — grille principale */
-  .product-grid {
-    grid-template-columns: 1fr !important;
-  }
-  .product-image-col {
-    min-height: 300px !important;
-  }
-
-  /* Fiche produit — specs, pros/cons */
-  .specs-grid,
-  .pros-cons-grid {
-    grid-template-columns: 1fr !important;
-  }
-
-  /* Cross-sell */
-  .cross-sell-grid {
-    grid-template-columns: 1fr !important;
-  }
-
-  /* Listing produits */
-  .products-grid {
-    grid-template-columns: repeat(2, 1fr) !important;
-    gap: 1rem !important;
-  }
-
-  /* Sections — padding réduit */
-  section {
-    padding-left: 1.25rem !important;
-    padding-right: 1.25rem !important;
-  }
-
-  /* Breadcrumb */
-  .breadcrumb {
-    padding: 0.6rem 1.25rem !important;
-  }
-
-  /* Badges confiance — 3 colonnes gardées mais plus compact */
-  .trust-badges {
-    gap: 0.25rem !important;
-  }
-
-  /* Icônes paiement — wrap */
-  .payment-icons {
-    flex-wrap: wrap !important;
-    gap: 0.4rem !important;
-  }
-
-  /* Comparatif — tableau */
-  .comparatif-grid {
-    grid-template-columns: repeat(2, 1fr) !important;
-  }
-
-  /* Homepage hero */
-  .hero-section {
-    padding: 3rem 1.25rem !important;
+  /* Panneau interne plus léger (cartes imbriquées) */
+  .panel {
+    background-color: rgb(var(--panel) / var(--panel-alpha));
   }
 }
